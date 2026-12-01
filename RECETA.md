@@ -1,6 +1,8 @@
 # Receta para crear un módulo
 
-`actualizar → rama → crear → importar → comprobar → desplegar → probar → commit → push → pull request → volver a main`
+`actualizar → rama → crear → importar → comprobar → desplegar → probar → commit → unir a main → push`
+
+Proyecto personal: cada módulo se hace en su propia rama, para que `main` conserve solo lo que ya funciona.
 
 En los comandos, cambia `mi-modulo` y `MiModulo` por tu nombre. Ejecútalos desde la carpeta del proyecto.
 
@@ -175,33 +177,17 @@ Un buen mensaje explica el cambio:
 | `Añade aviso de sonidos` | `cambios` |
 | `Corrige contador al reactivar el módulo` | `fix` |
 
-## 7. Sube la rama
+## 7. Sube la rama (copia de seguridad)
 
 ```powershell
 git push -u origin modulo/mi-modulo
 ```
 
-`-u` vincula tu rama con la de GitHub. Para los siguientes cambios de esa misma rama basta con:
+`-u` vincula tu rama con la de GitHub. Para los siguientes cambios de esa misma rama basta con `git push`.
 
-```powershell
-git push
-```
+## 8. Une la rama a `main`
 
-Para hacer `push` hay que iniciar sesión en GitHub y ser colaborador del repositorio, aunque sea público.
-
-## 8. Revisa y une el cambio
-
-1. En GitHub, abre **Compare & pull request**. Si no aparece, ve a **Pull requests → New pull request**.
-2. Elige `main` como destino (**base**) y tu rama como origen (**compare**).
-3. Describe qué hace y cómo lo probaste.
-4. Pide a tu compañero que lo revise.
-5. Cuando esté aprobado, elige **Merge pull request** (crea un *merge commit*) y confirma.
-
-El `push` sube tu rama; no la incorpora a `main` por sí solo.
-
-## 9. Vuelve a empezar
-
-Después de unir el pull request:
+Hazlo solo cuando el módulo funcione. Ejecuta los comandos uno por uno y detente si alguno da error.
 
 ```powershell
 git switch main
@@ -211,13 +197,65 @@ git switch main
 git pull
 ```
 
-Opcionalmente, borra la rama local ya terminada:
+```powershell
+git merge --no-ff modulo/mi-modulo -m "Une MiModulo"
+```
+
+`--no-ff` deja registrado en el historial cuándo uniste el módulo.
+
+```powershell
+npm run check
+```
+
+Si no hay errores:
+
+```powershell
+git push
+```
+
+## 9. Limpia y vuelve a empezar
+
+Borra la rama local ya unida:
 
 ```powershell
 git branch -d modulo/mi-modulo
 ```
 
+Opcionalmente, borra también su copia en GitHub:
+
+```powershell
+git push origin --delete modulo/mi-modulo
+```
+
 Para el siguiente módulo, vuelve al paso 1 con otro nombre.
+
+## Control de errores
+
+| Quieres | Comando |
+|---|---|
+| Ver el historial | `git log --oneline` (sal con `q` si hace falta) |
+| Ver cambios sin guardar | `git diff` |
+| Ver qué cambió un commit | `git show <id-del-commit>` |
+| Revisar una versión anterior | `git switch --detach <id-del-commit>` |
+| Volver a la versión actual | `git switch main` |
+| Deshacer un commit normal | `git revert <id-del-commit>` |
+
+- Antes de cambiar de versión, guarda tus cambios con un commit y comprueba `git status`.
+- Para probar otra versión en el juego, ejecuta `npm run deploy` después de cambiar a ella y reinicia ProtoHax. Cambiar de versión en Git no modifica el script instalado. Si su `package.json` es distinto, ejecuta antes `npm install`.
+- `git revert` crea un commit nuevo que deshace los cambios, sin borrar el historial. Un commit de unión (*merge*) necesita opciones adicionales.
+- Evita `git reset --hard` y `git push --force`: pueden hacerte perder trabajo.
+
+### Marcar versiones que funcionan
+
+Después de unir y probar los módulos, pon una etiqueta. Usa un número nuevo cada vez:
+
+```powershell
+git tag -a v0.2.0 -m "Versión probada"
+```
+
+```powershell
+git push origin v0.2.0
+```
 
 ## Problemas frecuentes
 
@@ -226,6 +264,6 @@ Para el siguiente módulo, vuelve al paso 1 con otro nombre.
 | El módulo no aparece | Revisa la importación, ejecuta `deploy` y reinicia |
 | Está verde pero no hace nada | Comprueba que estés en una sesión y que llegue ese paquete |
 | No sabes qué paquete usar | Pruébalo primero con **PacketCounter** |
-| Git rechaza el `push` | Comprueba tu acceso y lee el error. Si hay cambios remotos en tu rama, usa `git pull`. No uses `--force` |
-| Aparece un conflicto | En `index.ts`, conserva las importaciones de los módulos que deban seguir, elimina las marcas de conflicto y ejecuta `check` antes de guardar la solución |
-| Falta el módulo de tu compañero | `deploy` instala lo que contiene tu rama actual. Su módulo debe estar en ella, normalmente tras unirlo a `main` |
+| Git rechaza el `push` | Comprueba que hayas iniciado sesión y lee el error. Si GitHub tiene cambios que no tienes, usa `git pull`. No uses `--force` |
+| Aparece un conflicto | En `index.ts`, conserva las importaciones de los módulos que deban seguir, elimina las marcas de conflicto, ejecuta `check` y haz el commit de la solución. Para cancelar una unión sin terminar: `git merge --abort` |
+| Falta un módulo en el cliente | `deploy` instala lo que contiene tu rama actual. Comprueba en qué rama estás y si ese módulo ya está unido |
