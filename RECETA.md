@@ -143,6 +143,21 @@ Comprueba:
 
 Si falla: corrige → `check` → `deploy` → reinicia → prueba. Haz el commit cuando funcione.
 
+### Probar en Android (opcional)
+
+La cuenta no sincroniza los scripts: hay que pasar el archivo al celular. Un solo archivo, `dist/protohax-packets.js`, contiene todos los módulos.
+
+1. En la PC, ejecuta `npm run check` y `npm run deploy` (o `npm run build` si solo quieres generar el archivo).
+2. Pasa `dist/protohax-packets.js` al celular por cable USB, Drive o enviándotelo a ti mismo. Comprueba que termine en `.js`.
+3. En ProtoHax para Android, abre **Scripts** e importa el archivo.
+4. Reemplaza la versión anterior. Si quedan dos copias, deja habilitada solo la nueva para no cargar dos veces los mismos módulos.
+5. Cierra ProtoHax por completo y vuelve a abrirlo.
+6. Inyecta el cliente antes de entrar al Realm y activa los módulos en **Script**.
+
+El celular no se actualiza solo: repite estos pasos después de cada cambio. Las opciones y los módulos activados no se transfieren con el `.js`. En nuestra prueba, los módulos funcionaron en Android igual que en la PC.
+
+El comando `npm run deploy` de este proyecto copia solo a la PC y no admite `--adb`.
+
 ## 6. Guarda con un commit
 
 Revisa qué cambió:
