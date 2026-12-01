@@ -2,3 +2,4 @@
 // Para añadir un módulo, crea su archivo en src/modules/ e impórtalo aquí.
 import "./modules/packet-logger";
 import "./modules/packet-counter";
+import "./modules/item-inspector";
