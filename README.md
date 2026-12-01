@@ -45,3 +45,4 @@ Get-Content "$env:TEMP\ProtoHax\log.txt" -Wait -Tail 50
 - **PacketLogger:** muestra en el chat (solo en tu cliente) un resumen agrupado de `animate`, `level_sound_event` y `play_sound` del servidor, y cada `emote` entrante con su `emote_id` y duración.
 - **PacketCounter:** cuenta los paquetes entrantes y muestra los más frecuentes al desactivarlo.
 - **ItemInspector:** muestra en el chat el nombre, la cantidad, la metadata y la durabilidad del objeto que sostienes. Solo lee.
+- **PacketProfiler:** mide qué paquetes del servidor llegan más y cuánto pesan (tamaño estimado) para buscar causas de lag. Solo lee.
