@@ -125,8 +125,11 @@ Este comando ya compila antes de copiar el script.
 ## 5. Reinicia y prueba
 
 1. Cierra ProtoHax por completo y ábrelo.
-2. Entra en un Realm o servidor donde esté permitido. En el menú principal los módulos no se ejecutan.
-3. Activa el módulo en la categoría **Script**, con el punto verde.
+2. Con Minecraft abierto, inyecta el cliente **antes** de entrar.
+3. Entra en un Realm o servidor donde esté permitido. En el menú principal los módulos no se ejecutan.
+4. Activa el módulo en la categoría **Script**, con el punto verde.
+
+En nuestras pruebas, si se inyecta el cliente estando ya dentro del Realm, los módulos no funcionan. Probablemente ProtoHax se pierde el inicio de la conexión. Si te pasa, prueba a salir y volver a entrar sin quitar la inyección.
 
 Comprueba:
 
