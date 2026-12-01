@@ -3,3 +3,4 @@
 import "./modules/packet-logger";
 import "./modules/packet-counter";
 import "./modules/item-inspector";
+import "./modules/packet-profiler";
